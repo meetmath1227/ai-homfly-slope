@@ -1,0 +1,27 @@
+$ python verify_adams.py --extended
+3443 Adams coefficient checks passed
+105 independent-A checks and 460 fixed-rank checks passed
+
+$ python verify_hecke.py
+n=1: Hecke generic degree 5, Jones degree 17
+  Example 8.2: exact match
+  Rosso-Jones: exact two-variable match
+n=2: Hecke generic degree 22, Jones degree 48
+  Rosso-Jones: exact two-variable match
+
+$ python verify_lin_zheng.py
+T(3,-4), color (1), t=q^-2, nu=A^-2
+  (3,): q-degree -11
+  (2, 1): q-degree -3
+  (1, 1, 1): q-degree 5
+  Hecke: exact equality of rational functions in A and q
+  q-degree 5, leading coefficient A^7-A^5
+T(3,-4), color (2), t=q^-2, nu=A^-2
+  (6,): q-degree -22
+  (5, 1): q-degree -6
+  (4, 1, 1): q-degree 10
+  (3, 3): q-degree 6
+  (3, 2, 1): q-degree 16
+  (2, 2, 2): q-degree 22
+  Hecke: exact equality of rational functions in A and q
+  q-degree 22, leading coefficient -A^16+2*A^14-A^12

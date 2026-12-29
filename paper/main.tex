@@ -1,0 +1,505 @@
+% !TeX program = pdflatex
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage[letterpaper,hmargin=1.15in,vmargin=1.06in,includeheadfoot]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Torus knot counterexamples to the HOMFLY-PT slope conjecture},
+            pdfauthor={},pdfkeywords={HOMFLY-PT polynomial, boundary slope, torus knot}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\HH}{\overline{H}}
+\newcommand{\Slopes}{\mathcal{S}}
+\newcommand{\Bd}{\mathcal{B}}
+\newcommand{\dq}{\deg_q^+}
+\newcommand{\dQ}{\deg_Q^+}
+\newcommand{\size}[1]{\lvert #1\rvert}
+
+\title[Counterexamples to the HOMFLY-PT slope conjecture]
+      {Torus knot counterexamples\\ to the HOMFLY-PT slope conjecture}
+\author{}
+\date{}
+\subjclass[2020]{Primary 57K14, Secondary 57K10, 05E05}
+\keywords{Colored HOMFLY-PT polynomial, torus knot, boundary slope}
+
+\begin{document}
+
+\begin{abstract}
+We give infinitely many counterexamples to the HOMFLY-PT slope
+conjecture of van der Veen. For the negative torus knot $T(m,-\ell)$,
+where $3\le m<\ell$ and $\gcd(m,\ell)=1$, the conjecture predicts
+a boundary slope of $2\ell(m-1)$. The only nonzero boundary slope
+has absolute value $m\ell$. We compute the maximal $q$-degree for
+every symmetric color $(n)$ by proving that the rectangle $(n^m)$
+is the unique maximizer in the Rosso--Jones formula. We also compute
+the degree at every fixed rank $N\ge 2$. Its quadratic coefficient agrees with
+the two-variable coefficient precisely when $N\ge m$.
+\end{abstract}
+
+\maketitle
+
+\section{The slope conjecture and the counterexamples}
+
+The slope conjecture of Garoufalidis \cite{G} relates the quadratic growth
+of the degrees of the colored Jones polynomial to boundary slopes of
+essential surfaces in a knot exterior. Van der Veen \cite{V} proposed an
+analogue for the colored HOMFLY-PT polynomial. The closure of the
+three-strand braid $(\sigma_1\sigma_2)^{-4}$ separates the two
+predictions. The HOMFLY-PT degree predicts a slope of $16$, while
+the Jones degree recovers the magnitude $12$ of the nonzero boundary
+slope. The discrepancy comes from a three-row partition whose
+quantum dimension vanishes in the Jones specialization.
+
+Write $P_n(K;a,Q)$ for the unreduced invariant in \cite{V}, with the
+second variable renamed $Q$. The color is the $n$th symmetric power of
+the standard representation. For a rational function, $\dQ$ is the
+highest exponent in the expansion at $Q=\infty$, with $a$ held
+independent of $Q$. Write $\Bd(K)$ for the boundary slopes of properly
+embedded essential surfaces in the exterior of $K$. A curve of class
+$p\mu+s\lambda$ has slope $p/s$ in the meridian and preferred longitude
+basis $(\mu,\lambda)$. With a prime denoting the set of accumulation
+points, van der Veen's conjecture \cite[Definition~1 and Conjecture~1]{V}
+is the inclusion
+\begin{equation}\label{eq:conj}
+  4\Slopes(K)\subseteq\Bd(K),\qquad
+  \Slopes(K)=\left\{\frac{\dQ P_n(K;a,Q)}{n^2}:n\ge1\right\}'.
+\end{equation}
+Van der Veen proved the inclusion for positive knots and computed the
+degree for closures of negative two-strand braids.
+
+Throughout, $m,\ell$ are coprime integers with $2\le m<\ell$, and
+\[
+  K_{m,\ell}=T(m,-\ell)=
+  \widehat{(\sigma_1\cdots\sigma_{m-1})^{-\ell}},
+\]
+where the $\sigma_i$ are positive Artin generators. We use the
+zero-framed, unreduced invariant $\HH_n(K;A,q)$ in the variables
+$A=a^{1/2}$ and $q=Q^{1/2}$. Thus
+\begin{equation}\label{eq:degree}
+   \dQ P_n(K;a,Q)=\tfrac12\dq\HH_n(K;A,q).
+\end{equation}
+
+\begin{theorem}\label{thm:degree}
+For every $n\ge1$, put $v=\max\{m-n,0\}$. Then
+\begin{equation}\label{eq:generic}
+  \dq\HH_n(K_{m,\ell};A,q)
+  =\ell(m-1)n^2-m^2n+
+    \frac{m(m^2-1)-v(v^2-1)}{3}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:counter}
+For $m\ge3$, the knot $K_{m,\ell}$ violates \eqref{eq:conj}. More precisely,
+\[
+    4\Slopes(K_{m,\ell})=\{2\ell(m-1)\},\qquad
+    \{\size{s}:s\in\Bd(K_{m,\ell})\}=\{0,m\ell\}.
+\]
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:degree} and Theorem~\ref{thm:degree}, the normalized
+degrees in \eqref{eq:conj} are, for $n\ge m-1$,
+\[
+ \frac{\ell(m-1)}2-\frac{m^2}{2n}+\frac{m(m^2-1)}{6n^2}.
+\]
+They converge to $\ell(m-1)/2$ and take infinitely many distinct values,
+so this limit is the unique accumulation point. The boundary slopes of
+a nontrivial $(p,s)$ torus knot are $0$ and $ps$ up to the overall sign
+convention \cite[Section~4.8]{G}, \cite[end of the proof of Theorem~2.2]{KT}.
+Since $2\ell(m-1)-m\ell=\ell(m-2)>0$, neither choice of sign can give
+the required slope.
+\end{proof}
+
+\begin{example}\label{ex:34}
+For $K_{3,4}$ the degree in $Q$ is $5/2$ for $n=1$ and
+$4n^2-9n/2+4$ for $n\ge2$. Thus $\Slopes(K_{3,4})=\{4\}$, and the
+predicted slope is $16$. The only boundary slope magnitudes are $0$ and~$12$.
+\end{example}
+
+The proof isolates the leading term of the torus knot expansion.
+For color $(n)$ the maximizing partition is the $m$-row rectangle
+$(n^m)$. At rank $N<m$ this term vanishes, and the remaining
+partitions satisfy a congruence condition. In Theorem~\ref{thm:rank}
+we solve this constrained problem and obtain the quadratic coefficient
+$m\ell(1-1/\min(m,N))$ in the variable $q$.
+
+\section{The torus knot formula}\label{sec:formula}
+
+\subsection{Conventions}
+For the ordinary HOMFLY-PT polynomial $P$ normalized to be $1$ on the
+unknot, our skein relation is
+\[
+   A P_+-A^{-1}P_-=(q-q^{-1})P_0.
+\]
+This agrees with the Morton variables $v_{\mathrm M}=a^{-1/2}$ and
+$z=Q^{1/2}-Q^{-1/2}$ in \cite[Section~4.1]{V}. At $a=Q^N$, both
+colored conventions use the unreduced quantum $\mathfrak{sl}_N$
+invariant with the one-row label $(n)$. The writhe correction in
+\cite[Theorem~4]{V} is, up to sign,
+$(a^{n/2}Q^{n(n-1)/2})^{-w}$ for writhe $w$. This is
+$(A^n q^{n(n-1)})^{-w}$ in the Hecke algebra convention below.
+In particular, there is no quadratic framing shift in \eqref{eq:degree}.
+Indeed, after squaring to remove any overall sign, the two normalizations
+agree at $A=q^N$ for all sufficiently large $N$. These specializations
+determine a rational function of $A$ over $\mathbb Q(q)$, which proves
+\eqref{eq:degree}.
+
+For a partition $\lambda$ let $\lambda'$ denote its transpose. A box
+$(i,j)$ has content $j-i$ and hook length
+$h_{ij}=\lambda_i-j+\lambda'_j-i+1$. Set
+\[
+ \kappa_\lambda=2\sum_{(i,j)\in\lambda}(j-i)
+ =\sum_i\lambda_i(\lambda_i-2i+1),\qquad
+ d_\lambda(A,q)=\prod_{(i,j)\in\lambda}
+ \frac{Aq^{j-i}-A^{-1}q^{i-j}}{q^{h_{ij}}-q^{-h_{ij}}}.
+\]
+In particular $\HH_n(\bigcirc;A,q)=d_{(n)}(A,q)$ has $q$-degree $-n$.
+Passing to the reduced invariant therefore adds $n$ to the two-variable
+degree and leaves the quadratic coefficient unchanged.
+
+\subsection{The Rosso--Jones expansion}
+Let $s_\lambda$ be a Schur function and let $h_n=s_{(n)}$ be the complete
+homogeneous symmetric function. Define $c_\lambda$ by
+\begin{equation}\label{eq:adams}
+  h_n(x_1^m,x_2^m,\ldots)=
+  \sum_{\lambda\vdash mn}c_\lambda s_\lambda(x).
+\end{equation}
+The Rosso--Jones formula \cite{RJ}, in the form of
+Lin and Zheng \cite[Theorem~5.1]{LZ}, gives
+\begin{equation}\label{eq:RJ}
+ \HH_n(K_{m,\ell};A,q)
+  =A^{\ell(m-1)n}q^{m\ell n(n-1)}
+   \sum_{\lambda\vdash mn} c_\lambda
+   q^{-\ell\kappa_\lambda/m}d_\lambda(A,q).
+\end{equation}
+
+In \cite[(5.1)--(5.2)]{LZ} take one component, $r=m$,
+$k=-\ell$, and $\lambda^1=(n)$. The powers of the variables $t,\nu$
+in the summand, including the prefactor, are
+\[
+ t^{km\kappa_{(n)}/2}\nu^{k(m-1)n/2}
+ t^{-k\kappa_\lambda/(2m)}.
+\]
+Taking $t^{1/2}=q^{-1}$, $\nu^{1/2}=A^{-1}$ and
+$\kappa_{(n)}=n(n-1)$ gives the powers in \eqref{eq:RJ}.
+The Schur specialization in \cite[(4.25)]{LZ} gives $d_\lambda$ by
+the hook-content formula \cite[Chapter~I]{M}. Indeed, at $A=q^N$ it
+is $s_\lambda(q^{N-1},q^{N-3},\ldots,q^{1-N})$.
+The normalization in \cite[(2.12), (4.21)--(4.23)]{LZ}
+already removes the framing. For a knot the $n$-parallel braid has
+writhe $n^2 w$, so the two terms in the exponent involving $1/N$
+cancel. All references to numbered results in \cite{LZ} refer to the
+preprint. The reduced form of \eqref{eq:RJ} also appears in
+\cite[(8.3)]{FZ} in a computation of the Alexander specialization.
+
+As a check, at $m=2$ Theorem~\ref{thm:degree} gives
+$\dQ P_n=\ell n^2/2-2n+1$. This agrees with the negative braid
+calculation immediately following equation~(1) of \cite{V}.
+
+\begin{lemma}\label{lem:support}
+Let $\zeta$ be a primitive $m$th root of unity and
+$y=(1,\zeta,\ldots,\zeta^{m-1})$. Then $c_\lambda=s_\lambda(y)$.
+In particular $c_\lambda=0$ if $\lambda$ has more than $m$ rows, and
+for the rectangle $\rho=(n^m)$,
+\[
+   c_\rho=(-1)^{n(m-1)}.
+\]
+For a partition with at most $m$ rows, padded with zeros, $c_\lambda$
+is nonzero exactly when the integers $\lambda_i+m-i$ for $1\le i\le m$
+are pairwise distinct modulo $m$.
+\end{lemma}
+
+\begin{proof}
+The Cauchy identity gives
+\[
+  \prod_i(1-x_i^m z^m)^{-1}
+    =\prod_{i,j}(1-x_i y_j z)^{-1}
+    =\sum_\lambda s_\lambda(x)s_\lambda(y)z^{\size{\lambda}}.
+\]
+Comparison of the coefficients of $z^{mn}$ gives the first assertion.
+Schur functions in $m$ variables vanish for partitions with more than
+$m$ rows, and $s_\rho(y)=(y_1\cdots y_m)^n$. Finally, in the alternant
+formula for $s_\lambda(y)$ the numerator is
+$\det(y_j^{\lambda_i+m-i})_{i,j=1}^m$. A repeated residue gives equal
+rows. Otherwise this matrix is a row permutation of the Vandermonde
+matrix in the denominator, so $c_\lambda=\pm1$.
+\end{proof}
+
+\section{The maximal degree with independent variables}\label{sec:generic}
+
+For any partition $\lambda$ put
+\[
+ B(\lambda)=\sum_{i\ge1}(i-1)\lambda_i,\qquad
+ U(\lambda)=\sum_{(i,j)\in\lambda}(i-j)_+,
+ \qquad x_+=\max\{x,0\}.
+\]
+The statistic $U$ accounts for boxes strictly below the diagonal.
+In the rest of this section $\lambda$ ranges over partitions of $mn$
+with at most $m$ rows, padded with zeros to length $m$.
+
+\begin{lemma}\label{lem:dim}
+The quantum dimension has degree
+\begin{equation}\label{eq:dim}
+   \dq d_\lambda(A,q)=-mn-2B(\lambda)+2U(\lambda).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each numerator factor in $d_\lambda$ has degree $\size{j-i}$, including
+the case $i=j$, when the factor is $A-A^{-1}$. Summing the arms and
+legs of the boxes gives
+\[
+ \sum_{(i,j)\in\lambda}h_{ij}=mn+B(\lambda')+B(\lambda),\qquad
+ \sum_{(i,j)\in\lambda}(j-i)=B(\lambda')-B(\lambda).
+\]
+Now use $\size{j-i}=(j-i)+2(i-j)_+$ and subtract the degree of the
+denominator.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}]
+Discard the common monomial in \eqref{eq:RJ}. Each term with
+$c_\lambda\ne0$ has degree $E(\lambda)$, where
+\begin{align}
+ E(\lambda)
+ &= -\frac{\ell}{m}\kappa_\lambda-mn-2B(\lambda)+2U(\lambda)
+ \notag\\
+ &= -\frac{\ell}{m}\sum_{i=1}^m\lambda_i^2
+   +2\left(\frac{\ell}{m}-1\right)B(\lambda)
+   +2U(\lambda)+\left(\frac{\ell}{m}-1\right)mn .
+ \label{eq:opt}
+\end{align}
+We may compare the terms in $\mathbb Q(A)(q^{1/m})$.
+We claim that the rectangle $\rho=(n^m)$ maximizes each of the
+three partition-dependent terms on the last line.
+
+First,
+$\sum_i\lambda_i^2-mn^2=\sum_i(\lambda_i-n)^2$ is strictly positive
+unless $\lambda=\rho$. Next, $\ell/m>1$, and
+\[
+ B(\rho)-B(\lambda)=
+ \sum_{k=1}^{m-1}\sum_{i=1}^k(\lambda_i-n)\ge0.
+\]
+Indeed, the average of the first $k$ parts of a partition is at least
+the average of all $m$ parts.
+
+Finally, take any box $(i,j)$ of $\lambda\setminus\rho$ and any box
+$(k,s)$ of $\rho\setminus\lambda$. Then
+$\lambda_i>n>\lambda_k$, so $i<k$, and $j>n\ge s$. Hence
+$(i-j)_+\le(k-s)_+$. The two differences have the same cardinality.
+Pairing their boxes in any order gives $U(\lambda)\le U(\rho)$.
+This argument also covers $n<m-1$, when the rectangle omits some
+boxes below the diagonal.
+
+Thus $E(\lambda)<E(\rho)$ whenever $\lambda\ne\rho$ and $c_\lambda\ne0$.
+Lemma~\ref{lem:support} gives $c_\rho\ne0$, so no cancellation can
+change the highest degree. The rectangle has
+$\kappa_\rho=mn(n-m)$ and $B(\rho)=n\binom{m}{2}$. Summing the
+contribution of each row below the diagonal gives
+\[
+ U(\rho)=\sum_{i=1}^m\left[\binom i2-\binom{(i-n)_+}2\right]
+        =\binom{m+1}3-\binom{v+1}3 .
+\]
+Restoring the common factor in \eqref{eq:RJ} yields
+\[
+ \dq\HH_n=m\ell n(n-1)-\ell n(n-m)-m^2n+2U(\rho).
+\]
+Simplification gives \eqref{eq:generic}.
+\end{proof}
+
+\begin{corollary}\label{cor:head}
+In the normalization of \eqref{eq:RJ}, put $d=\min(m,n)$ and
+$u=md-d(d+1)/2$. The leading coefficient in $q$ is
+\[
+ (-1)^{n(m-1)+u} A^{\ell(m-1)n+d(n-m)}(A-A^{-1})^d .
+\]
+\end{corollary}
+
+\begin{proof}
+In the rectangle there are $u$ boxes below the diagonal, $d$ on it
+and $mn-u-d$ above it. Their respective numerator factors have leading
+coefficients $-A^{-1}$, $A-A^{-1}$ and $A$. The denominator is monic.
+Multiply these contributions by $A^{\ell(m-1)n}c_\rho$ and use
+$mn-d-2u=d(n-m)$.
+\end{proof}
+
+\section{Degree after specialization to fixed rank}\label{sec:rank}
+
+At $A=q^N$ the numerator factor in box $(N+1,1)$ vanishes.
+Consequently every partition with more than $N$ rows disappears.
+In particular, if $N<m$, the unique maximizing partition from
+Section~\ref{sec:generic} disappears for every color.
+Even among the remaining partitions the most balanced one need not
+occur. For $m=5$, $N=2$ and $n=1$, the shifted parts
+$x_i=\lambda_i+2-i$ must have residues $0,1$ modulo $5$, as shown
+below. The partition $(3,2)$ gives $4,2$, whereas the maximizing
+partition $(4,1)$ gives $5,1$.
+
+\begin{theorem}\label{thm:rank}
+Let $N\ge2$ be an integer, set $h=\min(m,N)$, and write $n=hu+b$
+with $0\le b<h$. The unique highest-degree summand of \eqref{eq:RJ}
+at $A=q^N$ is indexed by
+\begin{equation}\label{eq:star}
+  \lambda_*=\big((mu+b+m-h)^b,(mu+b)^{h-b}\big),
+\end{equation}
+where exponents denote multiplicities of parts. Its degree is
+\begin{align}
+ D_N(n) &:= \dq\HH_n(K_{m,\ell};q^N,q) \notag\\
+ &=m\ell\left(1-\frac1h\right)n^2
+  +\big[N\ell(m-1)-m\ell+\ell h+m(N-h)\big]n
+   \notag\\
+ &\hspace{2em} -\frac{b(h-b)(m-h)(\ell-h)}h .
+ \label{eq:rank}
+\end{align}
+In particular the coefficient of $n^2$ equals $\ell(m-1)$ if and only
+if $N\ge m$.
+\end{theorem}
+
+\begin{proof}
+Pad the surviving partitions to $h$ rows and let
+$x_i=\lambda_i+h-i$ for $1\le i\le h$. These are strictly decreasing
+nonnegative integers. In the residue criterion of Lemma~\ref{lem:support},
+the last $m-h$ zero parts use the residues $0,\ldots,m-h-1$.
+Subtracting $m-h$ from the remaining exponents shows that the $x_i$
+must represent $0,\ldots,h-1$ modulo $m$, each exactly once.
+Equivalently,
+\begin{equation}\label{eq:residues}
+ \{x_1,\ldots,x_h\}=\{mk_s+s:0\le s<h\},\qquad
+ k_s\in\mathbb Z_{\ge0},\qquad \sum_{s=0}^{h-1}k_s=n.
+\end{equation}
+Conversely, sorting any such set in decreasing order and subtracting
+$h-i$ recovers an allowed partition.
+
+For an allowed partition every $N+j-i$ is positive. The calculation in
+Lemma~\ref{lem:dim} now gives
+\begin{equation}\label{eq:specialdim}
+  \dq d_\lambda(q^N,q)=(N-1)mn-2B(\lambda).
+\end{equation}
+As $\sum_i x_i$ is fixed, $\kappa_\lambda$ differs from
+$\sum_i x_i^2$ by a constant independent of $\lambda$. Likewise
+$-2B(\lambda)$ differs from
+$\sum_{i<j}\size{x_i-x_j}=\sum_i(h+1-2i)x_i$ by a constant.
+Thus we must maximize
+\[
+ F(x)=-\frac{\ell}{m}\sum_i x_i^2+\sum_{i<j}\size{x_i-x_j}
+\]
+over the sets in \eqref{eq:residues}.
+
+Write $D=\max_i x_i-\min_i x_i$. Suppose $D>m$. Decrease the maximum
+by $m$ and increase the minimum by $m$, then reorder. This preserves
+\eqref{eq:residues}. The first term of $F$ increases by $2\ell(D-m)$.
+To estimate the second term, match the smaller of the two changed
+values to the old minimum and the larger to the old maximum. Each
+moves a distance $t=\min\{m,D-m\}$. By the triangle inequality the
+sum of pairwise distances decreases by at most $2(h-1)t$.
+Since $\ell>h-1$ and $t\le D-m$, the total change in $F$ is positive.
+
+At a maximum we therefore have $D<m$, since distinct residues exclude
+$D=m$. The $k_s$ then differ by at most one. Moreover, if $s<s'$ and
+$k_s<k_{s'}$, the corresponding values in \eqref{eq:residues} differ
+by more than $m$. It follows that $k_s=u+1$ for $s<b$ and $k_s=u$
+otherwise. This determines the maximizer uniquely and gives
+\eqref{eq:star} after sorting.
+
+Summing over the two blocks in \eqref{eq:star} gives
+\begin{align*}
+ \kappa_{\lambda_*}
+   &=\frac{m^2 n^2}{h}-hmn+\frac{m(m-h)b(h-b)}h,\\
+ 2B(\lambda_*)&=(h-1)mn-(m-h)b(h-b).
+\end{align*}
+Adding the degree $N\ell(m-1)n+m\ell n(n-1)$ of the common factor to
+$-\ell\kappa_{\lambda_*}/m$ and \eqref{eq:specialdim} gives
+\eqref{eq:rank}. The difference between the two-variable and fixed-rank
+quadratic coefficients is $\ell(m-h)/h$.
+\end{proof}
+
+\subsection*{The Jones specialization}
+For $N=2$, equation~\eqref{eq:rank} reads
+\[
+ D_2(n)=\frac{m\ell}2n^2+m\ell n
+   -\frac{(m-2)(\ell-2)}2(n\bmod 2).
+\]
+The unknot factor at this rank is
+$[n+1]_q=(q^{n+1}-q^{-n-1})/(q-q^{-1})$ and has degree $n$.
+Removing it and converting to $Q$ gives the reduced Jones degree
+\[
+ \frac{D_2(n)-n}{2}
+   =\frac{m\ell}{4}n^2+\frac{m\ell-1}{2}n
+    -\frac{(m-2)(\ell-2)}8\big(1-(-1)^n\big).
+\]
+Our reduced degree for $T(m,-\ell)$ agrees with the formula for
+$T(m,\ell)$ in \cite[Section~4.8]{G}. In our convention $T(2,-3)$
+has reduced Jones polynomial $Q+Q^3-Q^4$, which Garoufalidis
+\cite{G} assigns to the right-handed trefoil.
+
+For $K_{3,4}$ the factor that vanishes in the rectangle is
+$Aq^{-2}-A^{-1}q^2$ in box $(3,1)$. When $n=2$, for instance, the
+six terms given in \cite[Example~5.6, (5.20)]{LZ} have the following
+degrees, including the common monomial. A dash denotes a vanishing term.
+\[
+\begin{array}{c|rrrrrr}
+ \lambda &(6)&(5,1)&(4,1,1)&(3,3)&(3,2,1)&(2,2,2)\\ \hline
+ A\text{ independent}&-22&-6&10&6&16&22\\
+ A=q^2&22&36&-&48&-&-
+\end{array}
+\]
+For every $n$, the reduced Jones degree in $Q$ is
+$3n^2+11n/2-(1-(-1)^n)/4$, in agreement with
+\cite[Section~4.5.1]{G}. Its quadratic coefficient gives the slope
+magnitude $12$, while the two-variable calculation gives $16$.
+
+\subsection*{Use of generative AI}
+OpenAI Codex was used to identify the counterexamples, develop the
+proofs, write and run symbolic checks for small colors, locate
+references, and draft the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{FZ}
+H.~Fang and T.~Zhou,
+\emph{Rectangular cyclotomic expansions of colored HOMFLY-PT polynomials},
+\href{https://arxiv.org/abs/2610.00303v1}{arXiv:2610.00303v1} (2026).
+
+\bibitem{G}
+S.~Garoufalidis,
+\emph{The Jones slopes of a knot},
+Quantum Topol. \textbf{2} (2011), no.~1, 43--69.
+\href{https://arxiv.org/abs/0911.3627}{arXiv:0911.3627}.
+
+\bibitem{KT}
+E.~Kalfagianni and A.~T.~Tran,
+\emph{Knot cabling and the degree of the colored Jones polynomial},
+\href{https://arxiv.org/abs/1501.01574v3}{arXiv:1501.01574v3} (2015).
+
+\bibitem{LZ}
+X.-S.~Lin and H.~Zheng,
+\emph{On the Hecke algebra and the colored HOMFLY polynomial},
+Trans. Amer. Math. Soc. \textbf{362} (2010), no.~1, 1--18.
+\href{https://arxiv.org/abs/math/0601267}{arXiv:math/0601267}.
+
+\bibitem{M}
+I.~G.~Macdonald,
+\emph{Symmetric Functions and Hall Polynomials},
+2nd ed., Oxford Mathematical Monographs, Clarendon Press, Oxford, 1995.
+
+\bibitem{RJ}
+M.~Rosso and V.~F.~R.~Jones,
+\emph{On the invariants of torus knots derived from quantum groups},
+J. Knot Theory Ramifications \textbf{2} (1993), no.~1, 97--112.
+\href{https://doi.org/10.1142/S0218216593000064}{doi:10.1142/S0218216593000064}.
+
+\bibitem{V}
+R.~van der Veen,
+\emph{The degree of the colored HOMFLY polynomial},
+\href{https://arxiv.org/abs/1501.00123}{arXiv:1501.00123} (2014).
+
+\end{thebibliography}
+\end{document}
